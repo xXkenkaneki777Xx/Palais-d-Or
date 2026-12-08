@@ -1,4 +1,4 @@
-# My Parade quince & Gala — Proyecto Integrador Front-End (SPA)
+# Palais d’Or — Proyecto Integrador Front-End (SPA)
 
 Aplicación web de página única (**SPA**) desarrollada con **HTML5 semántico**, **CSS3 responsive** y **JavaScript nativo (ES Modules y Programación Orientada a Objetos)** para la casa de modas ficticia **My Parade quince & Gala**, inspirada en el brillo teatral de Broadway y especializada en tres divisiones de alta costura: **Quinceañera Couture (XV años)**, **Haute Couture (Gala)** y **Bridal Couture (Novia)**.
 

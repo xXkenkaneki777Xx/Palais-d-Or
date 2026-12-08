@@ -4,45 +4,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Palais d’Or — Casa de alta costura especializada en gala, novia y quince años.">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <title>My Parade quince & Gala</title>
+    <title>Palais d’Or</title>
 </head>
 
 <body>
-    <header>
-        <figure>
-            <img src="recursos/imagenes/logo.jpeg" alt="Emblema teatral de My Parade quince & Gala" class="logo" />
-        </figure>
-        <h1>My Parade quince & Gala</h1>
-        <button type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-principal" class="btn-menu">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-        </button>
+    <a href="#contenido-principal" class="saltar-contenido">Saltar al contenido principal</a>
+
+    <header class="encabezado-principal">
+        <div class="marca">
+            <figure>
+                <img src="recursos/imagenes/logo.avif" alt="Emblema de Palais d’Or" class="logo" />
+            </figure>
+            <div class="marca-texto">
+                <h1>Palais d’Or </h1>
+                <p class="subtitulo-marca">Haute Couture &bull; Bridal &bull; Quinceañera</p>
+            </div>
+        </div>
+
+        <div class="controles-superiores">
+            <div class="selector-perfil" aria-label="Selección de perfil de cliente">
+                <label for="select-perfil-activo">Cliente activo:</label>
+                <select id="select-perfil-activo" name="perfilActivo">
+                    <option value="">Visitante</option>
+                </select>
+            </div>
+
+            <button type="button" id="btn-modo-backstage" class="btn-backstage" data-vista="backstage" aria-pressed="false">
+                Backstage
+            </button>
+
+            <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false"
+                aria-controls="menu-principal" class="btn-menu" id="btn-toggle-menu">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
     </header>
+
     <div class="contenedor">
-        <nav id="menu-principal">
-            <button type="button">Inicio</button>
-            <button type="button">Colecciones</button>
-            <button type="button">Gala</button>
-            <button type="button">Novia</button>
-            <button type="button">XV años</button>
-            <button type="button">Personalización y cotizaciones</button>
-            <button type="button">Contenido editorial</button>
-            <button type="button">Citas</button>
-            <button type="button">Mi espacio</button>
+        <nav id="menu-principal" aria-label="Navegación principal">
+            <div class="grupo-nav">
+                <span class="etiqueta-nav">La Maison</span>
+                <button type="button" class="is-active" data-vista="maison" aria-current="page">Inicio</button>
+                <button type="button" data-vista="colecciones">Colecciones</button>
+                <button type="button" data-vista="haute-couture">Gala</button>
+                <button type="button" data-vista="bridal-couture">Novia</button>
+                <button type="button" data-vista="quinceanera">XV años</button>
+            </div>
+
+            <div class="grupo-nav">
+                <span class="etiqueta-nav">Atelier &amp; Cultura</span>
+                <button type="button" data-vista="atelier-prive">Atelier Privé (Cotizar)</button>
+                <button type="button" data-vista="savoir-faire">Savoir-Faire</button>
+                <button type="button" data-vista="runway">Runway Experience</button>
+                <button type="button" data-vista="fashion-journal">Fashion Journal</button>
+            </div>
+
+            <div class="grupo-nav">
+                <span class="etiqueta-nav">Experiencia Privada</span>
+                <button type="button" data-vista="salon-privado">Citas (Salón Privado)</button>
+                <button type="button" data-vista="mi-maison">Mi espacio</button>
+            </div>
+
+            <div class="grupo-nav grupo-nav-admin">
+                <span class="etiqueta-nav">Gestión</span>
+                <button type="button" data-vista="backstage">Administración</button>
+            </div>
         </nav>
-        <main></main>
+
+        <main id="contenido-principal" tabindex="-1">
+            <div id="zona-mensajes" class="mensajes-estado" role="status" aria-live="polite"></div>
+            <div id="zona-carga" class="indicador-carga oculto" aria-hidden="true"></div>
+            <section id="vista-activa" aria-label="Contenido de la sección seleccionada"></section>
+        </main>
     </div>
+
+    <div id="modal-general" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+        <div class="modal-caja">
+            <div class="modal-cabecera">
+                <h2 id="modal-titulo">Detalle</h2>
+                <button type="button" id="btn-cerrar-modal" class="btn-cerrar-modal" aria-label="Cerrar ventana">&times;</button>
+            </div>
+            <div id="modal-cuerpo" class="modal-cuerpo"></div>
+        </div>
+    </div>
+
     <footer>
-        <span>My Parade quince & Gala©</span>
-        <span>Angel Daniel Peralta Pérez|Braulio Maya Mandujano</span>
+        <span>Palais d’Or &copy; 2026</span>
+        <span>Braulio Maya Mandujano</span>
     </footer>
+
+    <script type="module" src="js/app.js"></script>
 </body>
 
 </html>
