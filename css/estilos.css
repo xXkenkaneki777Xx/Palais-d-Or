@@ -1,0 +1,208 @@
+@font-face {
+    font-family: 'Limelight';
+    src: url('../recursos/fuentes/Limelight-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Poiret One';
+    src: url('../recursos/fuentes/PoiretOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../recursos/fuentes/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../recursos/fuentes/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-ThinItalic.ttf') format('truetype');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../recursos/fuentes/Lato-BoldItalic.ttf') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../recursos/fuentes/Montserrat-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../recursos/fuentes/Montserrat-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('../recursos/fuentes/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-marfil: #F8F5ED;
+    --color-negro: #141414;
+    --color-dorado: #B69A60;
+
+    --broadway-telon: #4A0E17;
+    --broadway-carmin: #7A1C28;
+    --broadway-oro-brillo: #D4B475;
+    --broadway-champagne: #EFE7D3;
+    --broadway-carbon: #22201E;
+    --broadway-pizarra: #5A554E;
+
+    --color-exito: #1F5C3B;
+    --color-error: #8F1D24;
+    --color-aviso: #8A5A00;
+
+    --fuente-marquesina: 'Limelight', 'Poiret One', Georgia, serif;
+    --fuente-editorial: 'Playfair Display', Georgia, serif;
+    --fuente-ui: 'Montserrat', 'Lato', system-ui, sans-serif;
+    --fuente-dato: 'Space Grotesk', 'Lato', sans-serif;
+}
+
+h1 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-dorado);
+    font-weight: 700;
+}
+
+body {
+    background-color: var(--color-marfil);
+    font-family: var(--fuente-ui);
+}
+
+header {
+    background-color: var(--broadway-telon);
+    color: var(--color-marfil);
+    padding: 12px 20px;
+}
+
+nav {
+    background-color: var(--broadway-champagne);
+    border: 1px solid var(--color-dorado);
+}
+
+nav button {
+    background-color: var(--broadway-champagne);
+    color: var(--color-negro);
+    padding: 0.85rem;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--fuente-ui);
+    font-weight: 500;
+    outline: 2px solid transparent;
+    /* outline-offset: 2px; */
+    transition: 0.5s;
+}
+
+nav button:hover {
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+    font-weight: 600;
+    outline: 2px solid var(--broadway-oro-brillo);
+}
+
+nav button:focus-visible {
+    outline: 2px solid var(--broadway-oro-brillo);
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+}
+
+footer {
+    background-color: var(--broadway-carbon);
+    color: var(--color-marfil);
+}
+
+nav button.is-active {
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+    border: 1px solid var(--broadway-oro-brillo);
+}
+
+.logo {
+    border: 2px solid var(--broadway-oro-brillo);
+    border-radius: 2px;
+}
+
+main {}
