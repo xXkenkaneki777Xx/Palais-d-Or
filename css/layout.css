@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 .logo {
@@ -25,15 +26,35 @@ header {
     gap: 1rem;
 }
 
+header .logo {
+    object-fit: contain;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    min-width: 0;
+}
+
+.contenedor.menu-oculto {
+    grid-template-columns: 1fr;
+}
+
+main {
+    grid-column: 1;
+    padding: 1.5rem;
+    min-width: 0;
+}
+
 nav {
+    grid-column: 2;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-main {
-    padding: 1.5rem;
-    min-width: 0;
+.contenedor.menu-oculto nav {
+    display: none;
 }
 
 footer {
@@ -41,16 +62,6 @@ footer {
     justify-content: space-between;
     align-items: center;
     padding: 25px;
-}
-
-header .logo {
-    object-fit: contain;
-}
-
-.contenedor {
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    min-width: 0;
 }
 
 h1 {

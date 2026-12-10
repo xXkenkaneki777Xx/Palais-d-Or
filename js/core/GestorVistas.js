@@ -47,15 +47,14 @@ export class GestorVistas {
 
         if (typeof renderizador === "function") {
             renderizador(this.#contenedor, this.#estado, parametros);
-            return;
-        }
-
-        if (renderizador && typeof renderizador.renderizar === "function") {
+        } else if (renderizador && typeof renderizador.renderizar === "function") {
             renderizador.renderizar(this.#contenedor, this.#estado, parametros);
-            return;
+        } else {
+            this.#renderizarMarcadorPendiente(nombreVista);
         }
 
-        this.#renderizarMarcadorPendiente(nombreVista);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        this.#contenedor.scrollTop = 0;
     }
 
     #renderizarMarcadorPendiente(nombreVista) {
@@ -66,7 +65,7 @@ export class GestorVistas {
         titulo.textContent = `Vista: ${nombreVista}`;
 
         const desc = document.createElement("p");
-        desc.textContent = "Me falta conectar el modulo";
+        desc.textContent = "Primera revisión del shell SPA activa. Conecta aquí el módulo correspondiente de js/vistas/.";
 
         seccion.append(titulo, desc);
         this.#contenedor.appendChild(seccion);

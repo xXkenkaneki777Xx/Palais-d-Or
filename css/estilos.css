@@ -199,6 +199,14 @@ h1 {
     font-size: 1.55rem;
 }
 
+/* h2 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-oro-brillo);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 1.55rem;
+} */
+
 .subtitulo-marca {
     font-family: var(--fuente-ui);
     font-size: 0.72rem;
@@ -256,11 +264,18 @@ h1 {
     font-weight: 600;
 }
 
-/* Menú lateral */
 nav {
     background-color: var(--color-pergamino);
-    border-right: 1px solid var(--color-dorado);
+    border-left: 1px solid var(--color-dorado);
     padding: 1rem 0.75rem;
+}
+
+nav button.is-active {
+    background-color: var(--color-obsidiana);
+    color: var(--color-oro-brillo);
+    border: 1px solid var(--color-dorado);
+    font-weight: 600;
+    box-shadow: inset -3px 0 0 var(--color-dorado);
 }
 
 .grupo-nav {
@@ -334,7 +349,6 @@ main {
     display: none !important;
 }
 
-/* Modal */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -379,11 +393,178 @@ main {
     cursor: pointer;
 }
 
-/* Pie de página */
 footer {
     background-color: var(--color-negro);
     color: var(--color-champagne);
     border-top: 2px solid var(--color-dorado);
     font-size: 0.85rem;
     letter-spacing: 0.03em;
+}
+/* Cabecera de vistas y cuadrícula de productos */
+.cabecera-vista {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-dorado);
+}
+
+.cabecera-vista h2 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-oro-brillo);
+    font-size: 1.7rem;
+    margin-bottom: 0.25rem;
+}
+
+.cabecera-vista p {
+    color: var(--color-pizarra);
+    font-size: 0.92rem;
+}
+
+.contador-resultados {
+    margin-top: 0.5rem;
+    font-family: var(--fuente-dato);
+    color: var(--color-oro-antiguo) !important;
+    font-size: 0.85rem !important;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-prenda {
+    background-color: var(--color-pergamino);
+    border: 1px solid var(--color-dorado);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-prenda:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(18, 17, 16, 0.14);
+}
+
+.tarjeta-imagen-contenedor {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-obsidiana);
+    overflow: hidden;
+}
+
+.tarjeta-imagen-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.badge-categoria,
+.badge-estado {
+    position: absolute;
+    top: 0.65rem;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+}
+
+.badge-categoria {
+    left: 0.65rem;
+    background-color: var(--color-obsidiana);
+    color: var(--color-oro-brillo);
+    border: 1px solid var(--color-dorado);
+}
+
+.badge-estado {
+    right: 0.65rem;
+}
+
+.badge-disponible {
+    background-color: var(--color-exito);
+    color: var(--color-marfil);
+}
+
+.badge-agotado {
+    background-color: var(--color-aviso);
+    color: var(--color-marfil);
+}
+
+.tarjeta-cuerpo {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tarjeta-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--color-oro-antiguo);
+    font-family: var(--fuente-dato);
+    margin-bottom: 0.35rem;
+}
+
+.tarjeta-titulo {
+    font-family: var(--fuente-editorial);
+    color: var(--color-negro);
+    font-size: 1.15rem;
+    margin-bottom: 0.65rem;
+}
+
+.tarjeta-specs {
+    list-style: none;
+    font-size: 0.84rem;
+    color: var(--color-carbon);
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tarjeta-pie {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-champagne);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tarjeta-precio {
+    font-family: var(--fuente-dato);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-obsidiana);
+}
+
+.tarjeta-acciones {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.btn-secundario,
+.btn-favorito {
+    background-color: var(--color-obsidiana);
+    color: var(--color-oro-brillo);
+    border: 1px solid var(--color-dorado);
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: var(--fuente-ui);
+    font-size: 0.8rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secundario:hover,
+.btn-favorito:hover {
+    background-color: var(--color-dorado);
+    color: var(--color-negro);
+    font-weight: 600;
 }

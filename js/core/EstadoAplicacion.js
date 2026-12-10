@@ -78,6 +78,7 @@ export class EstadoAplicacion {
                 localStorage.removeItem(CLAVE_PERFIL_ACTIVO);
             }
         } catch {
+            // Ignorar fallos de almacenamiento en modo restringido
         }
         this.#emitir("perfil:cambio", { perfilId: this.#perfilActivoId });
     }
