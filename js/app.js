@@ -1,12 +1,12 @@
 import { EstadoAplicacion } from "./core/EstadoAplicacion.js";
 import { GestorVistas } from "./core/GestorVistas.js";
 import { crearTarjetaPrenda } from "./componentes/TarjetaPrenda.js";
+import { VistaAtelierPrive } from "./vistas/VistaAtelierPrive.js";
 
 const PRENDAS_PROVISIONALES = [
     {
         codigo: "GAL-001",
         nombre: "Vestido Imperio Nocturno",
-        // imagen: "recursos/imagenes/logo.jpeg",
         imagen: "recursos/imagenes/v1.jpeg",
         categoria: "Gala",
         coleccion: "Noches de Ópera",
@@ -87,9 +87,9 @@ function renderizarCatalogoProvisional(contenedor, tituloSeccion, subtituloSecci
 
     contenedor.innerHTML = `
         <header class="cabecera-vista">
-            <h2 >${tituloSeccion}</h2>
+            <h2>${tituloSeccion}</h2>
             <p>${subtituloSeccion}</p>
-            <p class="contador-resultados">Mostrando diseños provisionales</p>
+            <p class="contador-resultados">Mostrando <strong>${prendas.length}</strong> diseños provisionales</p>
         </header>
         <div class="grid-productos" id="grid-catalogo"></div>
     `;
@@ -111,6 +111,7 @@ function inicializarShell() {
     const btnCerrarModal = document.getElementById("btn-cerrar-modal");
 
     const gestorVistas = new GestorVistas(contenedorVista, estado);
+    const vistaAtelierPrive = new VistaAtelierPrive();
 
     gestorVistas.registrarMapa({
         "maison": (cont) => {
@@ -152,7 +153,8 @@ function inicializarShell() {
                 "Creaciones majestuosas para celebraciones de quince años.",
                 "XV años"
             );
-        }
+        },
+        "atelier-prive": vistaAtelierPrive
     });
 
     function actualizarEstadoMenuLateral(visible) {
