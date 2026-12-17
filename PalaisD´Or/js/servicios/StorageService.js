@@ -34,7 +34,6 @@ export class StorageService {
                 guardado = JSON.parse(raw);
             }
         } catch {
-            // Si el JSON en localStorage está corrupto, se ignora y se carga la semilla
             guardado = null;
         }
 

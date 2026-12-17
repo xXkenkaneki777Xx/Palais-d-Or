@@ -168,7 +168,6 @@ export class VistaAtelierPrive {
             }
         });
 
-        // Sincronizar checkboxes y selects si algún extra incompatible fue retirado
         const checkboxes = contenedor.querySelectorAll('input[name="cot-extra"]');
         for (const cb of checkboxes) {
             cb.checked = this.#configActual.extras.includes(cb.value);

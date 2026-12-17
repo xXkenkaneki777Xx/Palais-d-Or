@@ -149,7 +149,6 @@ export class Configuracion {
     calcularDesglose() {
         const precioBase = TARIFARIO.basesPorTipo[this.#tipo] ?? 18000;
 
-        // Si viene de una prenda base con el mismo tejido, no se cobra suplemento adicional
         const tejidoYaIncluido = Boolean(this.#prendaBase && this.#prendaBase.material === this.#tejido);
         const suplementoTejido = tejidoYaIncluido ? 0 : (TARIFARIO.suplementosTejido[this.#tejido] ?? 0);
 
