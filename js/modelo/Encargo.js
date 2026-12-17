@@ -55,6 +55,17 @@ export class Encargo {
         return true;
     }
 
+    retrocederEtapa() {
+        if (this.#indiceEtapaActual <= 0) {
+            return false;
+        }
+        this.#indiceEtapaActual -= 1;
+        this.#estado = "EN_PROCESO";
+        const etapa = this.#etapas[this.#indiceEtapaActual];
+        this.#historial.push(`Retrocedió a etapa: ${etapa}`);
+        return true;
+    }
+
     aJSON() {
         return {
             id: this.#id,

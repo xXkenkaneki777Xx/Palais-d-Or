@@ -889,3 +889,107 @@ footer {
         position: static;
     }
 }
+/* Estilo refinado para tarjetas de cotizaciones guardadas */
+.cotizaciones-guardadas {
+    margin-top: 2rem;
+}
+
+.cotizaciones-guardadas h3 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-obsidiana);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-dorado);
+}
+
+#lista-cotizaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.tarjeta-cotizacion {
+    background: linear-gradient(180deg, var(--color-marfil) 0%, var(--color-pergamino) 100%);
+    border: 1px solid var(--color-dorado);
+    border-top: 3px solid var(--color-obsidiana);
+    border-radius: 3px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: 0 4px 14px rgba(18, 17, 16, 0.06);
+}
+
+.cot-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--color-champagne);
+    color: var(--color-obsidiana);
+}
+
+.cot-cabecera strong {
+    font-family: var(--fuente-dato);
+    color: var(--color-oro-antiguo);
+    letter-spacing: 0.04em;
+}
+
+.cot-cabecera small {
+    margin-left: auto;
+    color: var(--color-pizarra);
+    font-size: 0.78rem;
+}
+
+.tarjeta-cotizacion p {
+    font-size: 0.88rem;
+    color: var(--color-carbon);
+}
+
+.tarjeta-cotizacion p strong {
+    font-family: var(--fuente-dato);
+    color: var(--color-obsidiana);
+    font-size: 1rem;
+}
+
+.cot-acciones-item {
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+/* Subida de fotografía en Backstage */
+.form-alta-prenda {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.subida-foto-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background-color: var(--color-marfil);
+    border: 1px dashed var(--color-oro-antiguo);
+    padding: 0.85rem 1rem;
+    border-radius: 2px;
+}
+
+.preview-foto-prenda,
+.miniatura-admin {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 1px solid var(--color-dorado);
+    border-radius: 2px;
+    background-color: var(--color-obsidiana);
+}
+
+.fila-admin-info {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}

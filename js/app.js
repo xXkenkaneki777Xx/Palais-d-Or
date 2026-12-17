@@ -11,7 +11,7 @@ import { VistaBackstage } from "./vistas/VistaBackstage.js";
 
 const estado = new EstadoAplicacion();
 const storageService = new StorageService();
-
+let temporizadorMensaje = null;
 
 function renderizarCatalogo(contenedor, tituloSeccion, subtituloSeccion, filtroCategoria = null) {
     const prendasActivas = (estado.datos.prendas || []).filter((p) => p.activa !== false);
@@ -41,18 +41,22 @@ function renderizarCatalogo(contenedor, tituloSeccion, subtituloSeccion, filtroC
 
     grid.querySelectorAll(".btn-favorito").forEach((btn) => {
         btn.addEventListener("click", () => {
-            const cliente = (estado.datos.clientes || []).find((c) => c.id === estado.perfilActivoId);
+            const cliente = (estado.datos.clientes || []).find((c) => c.id === estado.perfilActivoId)
+                || (estado.datos.clientes || [])[0];
             if (!cliente) {
-                estado.notificar("Selecciona un perfil de cliente arriba para guardar favoritos.", "aviso");
+                estado.notificar("No hay perfiles de cliente disponibles para guardar favoritos.", "aviso");
                 return;
+            }
+            if (!estado.perfilActivoId) {
+                estado.establecerPerfilActivo(cliente.id);
             }
             const cod = btn.dataset.codigo;
             if (cliente.favoritos.includes(cod)) {
                 cliente.quitarFavorito(cod);
-                estado.notificar(`Prenda ${cod} removida de favoritos.`, "info");
+                estado.notificar(`Prenda ${cod} removida de favoritos de ${cliente.nombre}.`, "info");
             } else {
                 cliente.agregarFavorito(cod);
-                estado.notificar(`Prenda ${cod} guardada en favoritos.`, "exito");
+                estado.notificar(`Prenda ${cod} guardada en favoritos de ${cliente.nombre}.`, "exito");
             }
             estado.actualizarDatos({ clientes: [...estado.datos.clientes] });
         });
@@ -66,7 +70,6 @@ async function inicializarShell() {
     const zonaCarga = document.getElementById("zona-carga");
     const menuPrincipal = document.getElementById("menu-principal");
     const btnToggleMenu = document.getElementById("btn-toggle-menu");
-    const selectPerfil = document.getElementById("select-perfil-activo");
     const modal = document.getElementById("modal-general");
     const btnCerrarModal = document.getElementById("btn-cerrar-modal");
 
@@ -127,6 +130,7 @@ async function inicializarShell() {
         "runway": vistaRunway,
         "fashion-journal": vistaFashionJournal,
         "salon-privado": vistaSalonPrivado,
+        "mi-maison": vistaPalaisDOr,
         "v-palaisDOr": vistaPalaisDOr,
         "backstage": vistaBackstage
     });
@@ -159,11 +163,27 @@ async function inicializarShell() {
             }
         }
 
-        
+        if (evento === "datos:actualizados") {
+            storageService.guardarEstado(payload);
+            gestorVistas.renderizar(estado.vistaActual);
+        }
 
         if (evento === "mensaje:estado" && zonaMensajes) {
             zonaMensajes.textContent = payload.mensaje || "";
             zonaMensajes.dataset.tipo = payload.tipo || "info";
+            zonaMensajes.classList.toggle("oculto", !payload.mensaje);
+
+            if (temporizadorMensaje) {
+                clearTimeout(temporizadorMensaje);
+                temporizadorMensaje = null;
+            }
+
+            if (payload.mensaje) {
+                temporizadorMensaje = setTimeout(() => {
+                    zonaMensajes.textContent = "";
+                    zonaMensajes.classList.add("oculto");
+                }, 4500);
+            }
         }
     });
 
@@ -175,15 +195,6 @@ async function inicializarShell() {
             estado.establecerVista(destino);
         }
     });
-
-    if (selectPerfil) {
-        selectPerfil.addEventListener("change", (e) => {
-            estado.establecerPerfilActivo(e.target.value);
-            estado.notificar(
-                e.target.value ? `Perfil activo: ${e.target.value}` : "Modo visitante activo."
-            );
-        });
-    }
 
     function cerrarModal() {
         if (!modal) return;
