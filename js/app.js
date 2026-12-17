@@ -1,95 +1,36 @@
 import { EstadoAplicacion } from "./core/EstadoAplicacion.js";
 import { GestorVistas } from "./core/GestorVistas.js";
+import { StorageService } from "./servicios/StorageService.js";
 import { crearTarjetaPrenda } from "./componentes/TarjetaPrenda.js";
 import { VistaAtelierPrive } from "./vistas/VistaAtelierPrive.js";
 
-const PRENDAS_PROVISIONALES = [
-    {
-        codigo: "GAL-001",
-        nombre: "Vestido Imperio Nocturno",
-        imagen: "recursos/imagenes/v1.jpeg",
-        categoria: "Gala",
-        coleccion: "Noches de Ópera",
-        material: "Terciopelo de seda y bordado dorado",
-        color: "Negro Obsidiana / Oro",
-        silueta: "Sirena",
-        precioMXN: 24567,
-        disponible: true
-    },
-    {
-        codigo: "NOV-001",
-        nombre: "Vestido Reina de Marfil",
-        imagen: "recursos/imagenes/v2.jpeg",
-        categoria: "Novia",
-        coleccion: "Corte Real",
-        material: "Encaje Chantilly y tul sedoso",
-        color: "Marfil Imperial",
-        silueta: "Princesa",
-        precioMXN: 38900,
-        disponible: true
-    },
-    {
-        codigo: "XV-001",
-        nombre: "Vestido Aurora Imperial",
-        imagen: "recursos/imagenes/v3.jpeg",
-        categoria: "XV años",
-        coleccion: "Jardín de Versalles",
-        material: "Organza satinada y pedrería cristal",
-        color: "Rosa Champán",
-        silueta: "Princesa",
-        precioMXN: 31200,
-        disponible: true
-    },
-    {
-        codigo: "GAL-002",
-        nombre: "Vestido Soberana Aurelia",
-        imagen: "recursos/imagenes/v4.jpeg",
-        categoria: "Gala",
-        coleccion: "Dinastía Dorada",
-        material: "Satén duquesa",
-        color: "Oro Antiguo",
-        silueta: "Línea A",
-        precioMXN: 21800,
-        disponible: false
-    },
-    {
-        codigo: "NOV-002",
-        nombre: "Vestido Duquesa Valois",
-        imagen: "recursos/imagenes/v5.jpeg",
-        categoria: "Novia",
-        coleccion: "Corte Real",
-        material: "Crepé de seda y guipur",
-        color: "Blanco Perla",
-        silueta: "Entallada",
-        precioMXN: 34000,
-        disponible: true
-    },
-    {
-        codigo: "XV-002",
-        nombre: "Vestido Corona Celestial",
-        imagen: "recursos/imagenes/v6.jpeg",
-        categoria: "XV años",
-        coleccion: "Dinastía Dorada",
-        material: "Tul bordado con hilo metálico",
-        color: "Champán y Oro",
-        silueta: "Princesa",
-        precioMXN: 35500,
-        disponible: true
+const estado = new EstadoAplicacion();
+const storageService = new StorageService();
+
+function poblarSelectorClientes(selectPerfil, clientes) {
+    if (!selectPerfil) return;
+    const valorPrevio = estado.perfilActivoId;
+    selectPerfil.innerHTML = `<option value="">Visitante</option>`;
+    for (const cliente of clientes || []) {
+        const opt = document.createElement("option");
+        opt.value = cliente.id;
+        opt.textContent = cliente.nombre;
+        selectPerfil.appendChild(opt);
     }
-];
+    selectPerfil.value = valorPrevio;
+}
 
-const estado = new EstadoAplicacion({ prendas: PRENDAS_PROVISIONALES });
-
-function renderizarCatalogoProvisional(contenedor, tituloSeccion, subtituloSeccion, filtroCategoria = null) {
+function renderizarCatalogo(contenedor, tituloSeccion, subtituloSeccion, filtroCategoria = null) {
+    const prendasActivas = (estado.datos.prendas || []).filter((p) => p.activa !== false);
     const prendas = filtroCategoria
-        ? estado.datos.prendas.filter((p) => p.categoria === filtroCategoria)
-        : estado.datos.prendas;
+        ? prendasActivas.filter((p) => p.categoria === filtroCategoria)
+        : prendasActivas;
 
     contenedor.innerHTML = `
         <header class="cabecera-vista">
             <h2>${tituloSeccion}</h2>
             <p>${subtituloSeccion}</p>
-            <p class="contador-resultados">Mostrando <strong>${prendas.length}</strong> diseños provisionales</p>
+            <p class="contador-resultados">Mostrando <strong>${prendas.length}</strong> creaciones</p>
         </header>
         <div class="grid-productos" id="grid-catalogo"></div>
     `;
@@ -100,10 +41,11 @@ function renderizarCatalogoProvisional(contenedor, tituloSeccion, subtituloSecci
     }
 }
 
-function inicializarShell() {
+async function inicializarShell() {
     const contenedor = document.querySelector(".contenedor");
     const contenedorVista = document.getElementById("vista-activa");
     const zonaMensajes = document.getElementById("zona-mensajes");
+    const zonaCarga = document.getElementById("zona-carga");
     const menuPrincipal = document.getElementById("menu-principal");
     const btnToggleMenu = document.getElementById("btn-toggle-menu");
     const selectPerfil = document.getElementById("select-perfil-activo");
@@ -115,15 +57,15 @@ function inicializarShell() {
 
     gestorVistas.registrarMapa({
         "maison": (cont) => {
-            renderizarCatalogoProvisional(
+            renderizarCatalogo(
                 cont,
                 "Palais d’Or — Colección Destacada",
-                "Alta costura especializada en gala, novia y quince años. Vista preliminar del catálogo.",
+                "Alta costura especializada en gala, novia y quince años.",
                 null
             );
         },
         "colecciones": (cont) => {
-            renderizarCatalogoProvisional(
+            renderizarCatalogo(
                 cont,
                 "Todas las Colecciones",
                 "Explora nuestras líneas de Haute Couture, Bridal y Quinceañera.",
@@ -131,7 +73,7 @@ function inicializarShell() {
             );
         },
         "haute-couture": (cont) => {
-            renderizarCatalogoProvisional(
+            renderizarCatalogo(
                 cont,
                 "Haute Couture — Gala",
                 "Diseños exclusivos de etiqueta y alfombra roja.",
@@ -139,7 +81,7 @@ function inicializarShell() {
             );
         },
         "bridal-couture": (cont) => {
-            renderizarCatalogoProvisional(
+            renderizarCatalogo(
                 cont,
                 "Bridal Couture — Novia",
                 "Confección nupcial a medida con tejidos nobles.",
@@ -147,7 +89,7 @@ function inicializarShell() {
             );
         },
         "quinceanera": (cont) => {
-            renderizarCatalogoProvisional(
+            renderizarCatalogo(
                 cont,
                 "Quinceañera Couture — XV años",
                 "Creaciones majestuosas para celebraciones de quince años.",
@@ -185,6 +127,12 @@ function inicializarShell() {
             }
         }
 
+        if (evento === "datos:actualizados") {
+            storageService.guardarEstado(payload);
+            poblarSelectorClientes(selectPerfil, payload.clientes);
+            gestorVistas.renderizar(estado.vistaActual);
+        }
+
         if (evento === "mensaje:estado" && zonaMensajes) {
             zonaMensajes.textContent = payload.mensaje || "";
             zonaMensajes.dataset.tipo = payload.tipo || "info";
@@ -201,11 +149,10 @@ function inicializarShell() {
     });
 
     if (selectPerfil) {
-        selectPerfil.value = estado.perfilActivoId;
         selectPerfil.addEventListener("change", (e) => {
             estado.establecerPerfilActivo(e.target.value);
             estado.notificar(
-                e.target.value ? `Perfil activo seleccionado: ${e.target.value}` : "Modo visitante activo."
+                e.target.value ? `Perfil activo: ${e.target.value}` : "Modo visitante activo."
             );
         });
     }
@@ -231,6 +178,17 @@ function inicializarShell() {
             cerrarModal();
         }
     });
+
+    try {
+        if (zonaCarga) zonaCarga.classList.remove("oculto");
+        const resultado = await storageService.cargarEstadoInicial("datos/semillas.json");
+        estado.actualizarDatos(resultado.datos);
+        poblarSelectorClientes(selectPerfil, resultado.datos.clientes);
+    } catch (error) {
+        estado.notificar(`Error al cargar datos iniciales: ${error.message}`, "error");
+    } finally {
+        if (zonaCarga) zonaCarga.classList.add("oculto");
+    }
 
     gestorVistas.renderizar(estado.vistaActual);
 }
