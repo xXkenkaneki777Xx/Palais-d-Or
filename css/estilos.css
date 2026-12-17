@@ -119,7 +119,6 @@
 }
 
 :root {
-    /* Paleta Nobleza & Alta Costura */
     --color-marfil: #FAF7F0;
     --color-pergamino: #F2ECE0;
     --color-champagne: #E8DEC8;
@@ -128,18 +127,15 @@
     --color-carbon: #2A2723;
     --color-pizarra: #5C564D;
 
-    /* Metales nobles */
     --color-dorado: #C5A059;
     --color-oro-brillo: #DFC283;
     --color-oro-antiguo: #8C6D32;
     --color-oro-suave: rgba(197, 160, 89, 0.18);
 
-    /* Estados semánticos sobrios */
     --color-exito: #23533A;
     --color-error: #7A2323;
     --color-aviso: #8A6114;
 
-    /* Tipografías */
     --fuente-marquesina: 'Limelight', 'Poiret One', Georgia, serif;
     --fuente-editorial: 'Playfair Display', Georgia, serif;
     --fuente-ui: 'Montserrat', 'Lato', system-ui, sans-serif;
@@ -153,7 +149,6 @@ body {
     line-height: 1.5;
 }
 
-/* Accesibilidad: saltar al contenido */
 .saltar-contenido {
     position: absolute;
     left: -9999px;
@@ -171,7 +166,6 @@ body {
     top: 1rem;
 }
 
-/* Encabezado */
 header {
     background: linear-gradient(180deg, var(--color-negro) 0%, var(--color-obsidiana) 100%);
     color: var(--color-marfil);
@@ -199,13 +193,13 @@ h1 {
     font-size: 1.55rem;
 }
 
-/* h2 {
+h2 {
     font-family: var(--fuente-editorial);
     color: var(--color-oro-brillo);
     font-weight: 700;
     letter-spacing: 0.04em;
     font-size: 1.55rem;
-} */
+}
 
 .subtitulo-marca {
     font-family: var(--fuente-ui);
@@ -992,4 +986,140 @@ footer {
     display: flex;
     align-items: center;
     gap: 0.85rem;
+}
+/* Hero Carrusel de Inicio */
+.hero-carrusel {
+    position: relative;
+    width: 100%;
+    height: clamp(460px, 76vh, 760px);
+    overflow: hidden;
+    border: 1px solid var(--color-dorado);
+    border-radius: 3px;
+    background-color: var(--color-obsidiana);
+}
+
+.hero-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.4s ease-in-out, visibility 1.4s ease-in-out;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transform: scale(1.04);
+    transition: transform 6s ease-out;
+}
+
+.hero-slide.is-active .hero-img {
+    transform: scale(1);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(18, 17, 16, 0.25) 0%,
+        rgba(18, 17, 16, 0.55) 60%,
+        rgba(18, 17, 16, 0.85) 100%
+    );
+}
+
+.hero-contenido {
+    position: absolute;
+    left: clamp(1.5rem, 5vw, 4rem);
+    right: clamp(1.5rem, 5vw, 4rem);
+    bottom: clamp(2.5rem, 7vh, 4.5rem);
+    max-width: 640px;
+    color: var(--color-marfil);
+    z-index: 2;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-dorado);
+    margin-bottom: 0.5rem;
+}
+
+.hero-titulo {
+    font-family: var(--fuente-editorial);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.08;
+    color: var(--color-marfil);
+    margin-bottom: 0.75rem;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.hero-subtitulo {
+    font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+    color: var(--color-champagne);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.btn-hero-descubrir {
+    background-color: var(--color-obsidiana);
+    color: var(--color-dorado);
+    border: 1px solid var(--color-dorado);
+    padding: 0.85rem 2rem;
+    font-family: var(--fuente-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-hero-descubrir:hover {
+    background-color: var(--color-dorado);
+    color: var(--color-obsidiana);
+    transform: translateY(-2px);
+}
+
+.hero-indicadores {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.65rem;
+    z-index: 3;
+}
+
+.hero-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--color-dorado);
+    background-color: rgba(18, 17, 16, 0.45);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.hero-dot.is-active {
+    background-color: var(--color-dorado);
+    transform: scale(1.2);
 }

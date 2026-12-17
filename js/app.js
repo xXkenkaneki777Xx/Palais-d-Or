@@ -12,8 +12,107 @@ import { VistaBackstage } from "./vistas/VistaBackstage.js";
 const estado = new EstadoAplicacion();
 const storageService = new StorageService();
 let temporizadorMensaje = null;
+let intervaloHeroInicio = null;
+
+function limpiarIntervaloHero() {
+    if (intervaloHeroInicio) {
+        clearInterval(intervaloHeroInicio);
+        intervaloHeroInicio = null;
+    }
+}
+
+function renderizarInicioHero(contenedor) {
+    limpiarIntervaloHero();
+
+    const diapositivas = [
+        {
+            imagen: "recursos/imagenes/v1.jpeg",
+            etiqueta: "Haute Couture • Gala",
+            titulo: "Palais d’Or",
+            subtitulo: "Alta costura esculpida en terciopelo, seda y oro antiguo para noches inolvidables."
+        },
+        {
+            imagen: "recursos/imagenes/v5.jpeg",
+            etiqueta: "Bridal Couture • Novia",
+            titulo: "Corte Real",
+            subtitulo: "Siluetas nupciales atemporales confeccionadas a medida con encaje Chantilly y tul."
+        },
+        {
+            imagen: "recursos/imagenes/v9.jpeg",
+            etiqueta: "Quinceañera Couture • XV años",
+            titulo: "Jardín de Versalles",
+            subtitulo: "Creaciones majestuosas con volumen imperial y bordados en pedrería cristal."
+        },
+        {
+            imagen: "recursos/imagenes/v12.jpeg",
+            etiqueta: "Dinastía Dorada",
+            titulo: "Esplendor de Corona",
+            subtitulo: "El arte de la confección artesanal llevado a su máxima expresión."
+        }
+    ];
+
+    contenedor.innerHTML = `
+        <section class="hero-carrusel" aria-label="Galería principal Palais d’Or">
+            <div class="hero-slides">
+                ${diapositivas.map((slide, idx) => `
+                    <article class="hero-slide ${idx === 0 ? "is-active" : ""}" data-index="${idx}">
+                        <img src="${slide.imagen}" alt="${slide.titulo} — ${slide.etiqueta}" class="hero-img" />
+                        <div class="hero-overlay"></div>
+                        <div class="hero-contenido">
+                            <span class="hero-etiqueta">${slide.etiqueta}</span>
+                            <h2 class="hero-titulo">${slide.titulo}</h2>
+                            <p class="hero-subtitulo">${slide.subtitulo}</p>
+                            <button type="button" class="btn-hero-descubrir" data-vista="colecciones">
+                                Descubre más
+                            </button>
+                        </div>
+                    </article>
+                `).join("")}
+            </div>
+
+            <div class="hero-indicadores" role="tablist" aria-label="Seleccionar imagen">
+                ${diapositivas.map((_, idx) => `
+                    <button type="button" class="hero-dot ${idx === 0 ? "is-active" : ""}" data-slide="${idx}" aria-label="Ver imagen ${idx + 1}"></button>
+                `).join("")}
+            </div>
+        </section>
+    `;
+
+    const slidesEl = contenedor.querySelectorAll(".hero-slide");
+    const dotsEl = contenedor.querySelectorAll(".hero-dot");
+    let indiceActual = 0;
+
+    function mostrarSlide(nuevoIndice) {
+        indiceActual = (nuevoIndice + slidesEl.length) % slidesEl.length;
+        slidesEl.forEach((s, i) => s.classList.toggle("is-active", i === indiceActual));
+        dotsEl.forEach((d, i) => d.classList.toggle("is-active", i === indiceActual));
+    }
+
+    function reiniciarAutoCambio() {
+        limpiarIntervaloHero();
+        intervaloHeroInicio = setInterval(() => {
+            if (!contenedor.querySelector(".hero-carrusel")) {
+                limpiarIntervaloHero();
+                return;
+            }
+            mostrarSlide(indiceActual + 1);
+        }, 5500);
+    }
+
+    dotsEl.forEach((dot) => {
+        dot.addEventListener("click", () => {
+            const idx = Number(dot.dataset.slide);
+            mostrarSlide(idx);
+            reiniciarAutoCambio();
+        });
+    });
+
+    reiniciarAutoCambio();
+}
 
 function renderizarCatalogo(contenedor, tituloSeccion, subtituloSeccion, filtroCategoria = null) {
+    limpiarIntervaloHero();
+
     const prendasActivas = (estado.datos.prendas || []).filter((p) => p.activa !== false);
     const prendas = filtroCategoria
         ? prendasActivas.filter((p) => p.categoria === filtroCategoria)
@@ -81,16 +180,11 @@ async function inicializarShell() {
     const vistaSavoirFaire = new VistaSavoirFaire();
     const vistaRunway = new VistaRunway();
     const vistaFashionJournal = new VistaFashionJournal();
-    const vistaBackstage = new VistaBackstage(storageService);
+    const vistaBackstage = new VistaBackstage();
 
     gestorVistas.registrarMapa({
         "maison": (cont) => {
-            renderizarCatalogo(
-                cont,
-                "Palais d’Or — Colección Destacada",
-                "Alta costura especializada en gala, novia y quince años.",
-                null
-            );
+            renderizarInicioHero(cont);
         },
         "colecciones": (cont) => {
             renderizarCatalogo(
@@ -124,15 +218,42 @@ async function inicializarShell() {
                 "XV años"
             );
         },
-        "ficha-prenda": vistaFichaPrenda,
-        "atelier-prive": vistaAtelierPrive,
-        "savoir-faire": vistaSavoirFaire,
-        "runway": vistaRunway,
-        "fashion-journal": vistaFashionJournal,
-        "salon-privado": vistaSalonPrivado,
-        "mi-maison": vistaPalaisDOr,
-        "v-palaisDOr": vistaPalaisDOr,
-        "backstage": vistaBackstage
+        "ficha-prenda": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaFichaPrenda.renderizar(cont, est, params);
+        },
+        "atelier-prive": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaAtelierPrive.renderizar(cont, est, params);
+        },
+        "savoir-faire": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaSavoirFaire.renderizar(cont, est, params);
+        },
+        "runway": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaRunway.renderizar(cont, est, params);
+        },
+        "fashion-journal": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaFashionJournal.renderizar(cont, est, params);
+        },
+        "salon-privado": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaSalonPrivado.renderizar(cont, est, params);
+        },
+        "mi-maison": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaPalaisDOr.renderizar(cont, est, params);
+        },
+        "v-palaisDOr": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaPalaisDOr.renderizar(cont, est, params);
+        },
+        "backstage": (cont, est, params) => {
+            limpiarIntervaloHero();
+            vistaBackstage.renderizar(cont, est, params);
+        }
     });
 
     function actualizarEstadoMenuLateral(visible) {
