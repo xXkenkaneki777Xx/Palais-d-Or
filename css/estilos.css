@@ -568,3 +568,324 @@ footer {
     color: var(--color-negro);
     font-weight: 600;
 }
+
+/* Formularios, paneles y tarjetas de vistas internas */
+.cotizador-grid,
+.salon-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.35fr) minmax(260px, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.panel-formulario,
+.cotizador-form,
+.cotizador-resumen,
+.panel-listado,
+.tarjeta-item,
+.bloque-espacio,
+.mi-espacio-resumen,
+.ficha-detalle {
+    background-color: var(--color-pergamino);
+    border: 1px solid var(--color-dorado);
+    border-radius: 3px;
+    padding: 1.25rem;
+}
+
+.cotizador-form,
+.panel-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.campo-grupo label,
+.campo-grupo legend {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-obsidiana);
+    letter-spacing: 0.03em;
+}
+
+.campo-grupo input[type="text"],
+.campo-grupo input[type="number"],
+.campo-grupo input[type="date"],
+.campo-grupo select {
+    background-color: var(--color-marfil);
+    color: var(--color-negro);
+    border: 1px solid var(--color-oro-antiguo);
+    padding: 0.55rem 0.7rem;
+    border-radius: 2px;
+    font-family: var(--fuente-ui);
+    font-size: 0.88rem;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+    outline: 2px solid var(--color-dorado);
+    outline-offset: 1px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: var(--color-carbon);
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
+
+.medidas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+.cot-acciones-form,
+.cot-acciones-item,
+.ficha-acciones,
+.acciones-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+/* Resumen, vista previa y desglose en Atelier Privé */
+.cotizador-resumen {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    position: sticky;
+    top: 1rem;
+}
+
+.cot-preview,
+.cot-desglose {
+    background-color: var(--color-marfil);
+    border: 1px solid var(--color-champagne);
+    border-radius: 2px;
+    padding: 1rem;
+}
+
+.cot-preview h3,
+.cot-desglose h3,
+.bloque-espacio h3,
+.panel-listado h3,
+.panel-formulario h3 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-obsidiana);
+    font-size: 1.15rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-champagne);
+}
+
+.cot-desglose ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+}
+
+.cot-desglose li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.cot-total {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--color-dorado);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--fuente-dato);
+    font-size: 1.15rem;
+    color: var(--color-obsidiana);
+}
+
+/* Alertas y estados */
+.cot-alertas:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.25rem 0;
+}
+
+.alerta-error {
+    background-color: rgba(122, 35, 35, 0.1);
+    border-left: 3px solid var(--color-error);
+    color: var(--color-error);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.84rem;
+}
+
+.alerta-aviso {
+    background-color: rgba(138, 97, 20, 0.12);
+    border-left: 3px solid var(--color-aviso);
+    color: var(--color-aviso);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.84rem;
+}
+
+.estado-vacio {
+    color: var(--color-pizarra);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Listados, editoriales, Mi Espacio y Ficha de prenda */
+.tarjeta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.tarjeta-item h3 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-negro);
+    font-size: 1.1rem;
+    margin: 0.2rem 0;
+}
+
+.tarjeta-item p {
+    font-size: 0.88rem;
+    color: var(--color-carbon);
+}
+
+.bloque-espacio,
+.mi-espacio-resumen {
+    margin-bottom: 1.25rem;
+}
+
+.bloque-espacio ul {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.ficha-barra-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.ficha-detalle {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 1.3fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.ficha-galeria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.ficha-img-principal {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--color-dorado);
+    border-radius: 2px;
+}
+
+.ficha-img-secundaria {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--color-champagne);
+    border-radius: 2px;
+}
+
+.ficha-info h2 {
+    font-family: var(--fuente-editorial);
+    color: var(--color-obsidiana);
+    font-size: 1.65rem;
+    margin: 0.5rem 0;
+}
+
+.ficha-precio {
+    font-family: var(--fuente-dato);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-oro-antiguo);
+    margin-bottom: 1rem;
+}
+
+/* Backstage (Administración) */
+.kpis-backstage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.kpis-backstage .tarjeta-item {
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.form-inline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.form-inline-grid input,
+.form-inline-grid select {
+    background-color: var(--color-marfil);
+    color: var(--color-negro);
+    border: 1px solid var(--color-oro-antiguo);
+    padding: 0.5rem 0.65rem;
+    border-radius: 2px;
+    font-family: var(--fuente-ui);
+    font-size: 0.85rem;
+}
+
+.lista-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.fila-admin {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 820px) {
+    .cotizador-grid,
+    .salon-grid,
+    .ficha-detalle {
+        grid-template-columns: 1fr;
+    }
+
+    .cotizador-resumen {
+        position: static;
+    }
+}

@@ -27,18 +27,12 @@
         </div>
 
         <div class="controles-superiores">
-            <div class="selector-perfil" aria-label="Selección de perfil de cliente">
-                <label for="select-perfil-activo">Cliente activo:</label>
-                <select id="select-perfil-activo" name="perfilActivo">
-                    <option value="">Visitante</option>
-                </select>
-            </div>
-
-            <button type="button" id="btn-modo-backstage" class="btn-backstage" data-vista="backstage" aria-pressed="false">
+            <button type="button" id="btn-modo-backstage" class="btn-backstage" data-vista="backstage"
+                aria-pressed="false">
                 Backstage
             </button>
 
-            <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false"
+            <button type="button" aria-label="Ocultar menú de navegación" aria-expanded="true"
                 aria-controls="menu-principal" class="btn-menu" id="btn-toggle-menu">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round">
@@ -48,6 +42,7 @@
                 </svg>
             </button>
         </div>
+
     </header>
 
     <div class="contenedor">
@@ -93,11 +88,13 @@
         </main>
     </div>
 
-    <div id="modal-general" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div id="modal-general" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"
+        hidden>
         <div class="modal-caja">
             <div class="modal-cabecera">
                 <h2 id="modal-titulo">Detalle</h2>
-                <button type="button" id="btn-cerrar-modal" class="btn-cerrar-modal" aria-label="Cerrar ventana">&times;</button>
+                <button type="button" id="btn-cerrar-modal" class="btn-cerrar-modal"
+                    aria-label="Cerrar ventana">&times;</button>
             </div>
             <div id="modal-cuerpo" class="modal-cuerpo"></div>
         </div>

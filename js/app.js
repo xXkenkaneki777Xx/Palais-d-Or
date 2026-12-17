@@ -3,22 +3,15 @@ import { GestorVistas } from "./core/GestorVistas.js";
 import { StorageService } from "./servicios/StorageService.js";
 import { crearTarjetaPrenda } from "./componentes/TarjetaPrenda.js";
 import { VistaAtelierPrive } from "./vistas/VistaAtelierPrive.js";
+import { VistaFichaPrenda } from "./vistas/VistaFichaPrenda.js";
+import { VistaSalonPrivado } from "./vistas/VistaSalonPrivado.js";
+import { VistaPalaisDOr } from "./vistas/VistaPalaisDOr.js";
+import { VistaSavoirFaire, VistaRunway, VistaFashionJournal } from "./vistas/VistasEditoriales.js";
+import { VistaBackstage } from "./vistas/VistaBackstage.js";
 
 const estado = new EstadoAplicacion();
 const storageService = new StorageService();
 
-function poblarSelectorClientes(selectPerfil, clientes) {
-    if (!selectPerfil) return;
-    const valorPrevio = estado.perfilActivoId;
-    selectPerfil.innerHTML = `<option value="">Visitante</option>`;
-    for (const cliente of clientes || []) {
-        const opt = document.createElement("option");
-        opt.value = cliente.id;
-        opt.textContent = cliente.nombre;
-        selectPerfil.appendChild(opt);
-    }
-    selectPerfil.value = valorPrevio;
-}
 
 function renderizarCatalogo(contenedor, tituloSeccion, subtituloSeccion, filtroCategoria = null) {
     const prendasActivas = (estado.datos.prendas || []).filter((p) => p.activa !== false);
@@ -39,6 +32,31 @@ function renderizarCatalogo(contenedor, tituloSeccion, subtituloSeccion, filtroC
     for (const prenda of prendas) {
         grid.appendChild(crearTarjetaPrenda(prenda));
     }
+
+    grid.querySelectorAll(".btn-ver-ficha").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            estado.establecerVista("ficha-prenda", { codigo: btn.dataset.codigo });
+        });
+    });
+
+    grid.querySelectorAll(".btn-favorito").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const cliente = (estado.datos.clientes || []).find((c) => c.id === estado.perfilActivoId);
+            if (!cliente) {
+                estado.notificar("Selecciona un perfil de cliente arriba para guardar favoritos.", "aviso");
+                return;
+            }
+            const cod = btn.dataset.codigo;
+            if (cliente.favoritos.includes(cod)) {
+                cliente.quitarFavorito(cod);
+                estado.notificar(`Prenda ${cod} removida de favoritos.`, "info");
+            } else {
+                cliente.agregarFavorito(cod);
+                estado.notificar(`Prenda ${cod} guardada en favoritos.`, "exito");
+            }
+            estado.actualizarDatos({ clientes: [...estado.datos.clientes] });
+        });
+    });
 }
 
 async function inicializarShell() {
@@ -54,6 +72,13 @@ async function inicializarShell() {
 
     const gestorVistas = new GestorVistas(contenedorVista, estado);
     const vistaAtelierPrive = new VistaAtelierPrive();
+    const vistaFichaPrenda = new VistaFichaPrenda();
+    const vistaSalonPrivado = new VistaSalonPrivado();
+    const vistaPalaisDOr = new VistaPalaisDOr();
+    const vistaSavoirFaire = new VistaSavoirFaire();
+    const vistaRunway = new VistaRunway();
+    const vistaFashionJournal = new VistaFashionJournal();
+    const vistaBackstage = new VistaBackstage(storageService);
 
     gestorVistas.registrarMapa({
         "maison": (cont) => {
@@ -96,7 +121,14 @@ async function inicializarShell() {
                 "XV años"
             );
         },
-        "atelier-prive": vistaAtelierPrive
+        "ficha-prenda": vistaFichaPrenda,
+        "atelier-prive": vistaAtelierPrive,
+        "savoir-faire": vistaSavoirFaire,
+        "runway": vistaRunway,
+        "fashion-journal": vistaFashionJournal,
+        "salon-privado": vistaSalonPrivado,
+        "v-palaisDOr": vistaPalaisDOr,
+        "backstage": vistaBackstage
     });
 
     function actualizarEstadoMenuLateral(visible) {
@@ -127,11 +159,7 @@ async function inicializarShell() {
             }
         }
 
-        if (evento === "datos:actualizados") {
-            storageService.guardarEstado(payload);
-            poblarSelectorClientes(selectPerfil, payload.clientes);
-            gestorVistas.renderizar(estado.vistaActual);
-        }
+        
 
         if (evento === "mensaje:estado" && zonaMensajes) {
             zonaMensajes.textContent = payload.mensaje || "";
@@ -183,7 +211,6 @@ async function inicializarShell() {
         if (zonaCarga) zonaCarga.classList.remove("oculto");
         const resultado = await storageService.cargarEstadoInicial("datos/semillas.json");
         estado.actualizarDatos(resultado.datos);
-        poblarSelectorClientes(selectPerfil, resultado.datos.clientes);
     } catch (error) {
         estado.notificar(`Error al cargar datos iniciales: ${error.message}`, "error");
     } finally {
