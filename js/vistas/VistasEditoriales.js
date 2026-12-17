@@ -28,7 +28,7 @@ export class VistaSavoirFaire {
         contenedor.innerHTML = `
             <header class="cabecera-vista">
                 <h2>Savoir-Faire — Técnicas y Oficio</h2>
-                <p>Procesos artesanales que distinguen cada creación de Palais d’Or[cite: 9].</p>
+                <p>Procesos artesanales que distinguen cada creación de Palais d’Or.</p>
             </header>
             <div class="grid-productos">
                 ${TECNICAS_ATELIER.map((t) => `
@@ -49,7 +49,7 @@ export class VistaRunway {
         contenedor.innerHTML = `
             <header class="cabecera-vista">
                 <h2>Runway Experience — Pasarelas y Eventos</h2>
-                <p>Encuentros pasados y próximas presentaciones del atelier[cite: 8, 9].</p>
+                <p>Encuentros pasados y próximas presentaciones del atelier.</p>
             </header>
             <div class="grid-productos">
                 ${EVENTOS_PASARELA.map((ev) => {
@@ -78,7 +78,7 @@ export class VistaFashionJournal {
         contenedor.innerHTML = `
             <header class="cabecera-vista">
                 <h2>Fashion Journal — Crónicas y Tendencias</h2>
-                <p>Notas editoriales sobre confección, estilo y ceremonial[cite: 8, 9].</p>
+                <p>Notas editoriales sobre confección, estilo y ceremonial.</p>
             </header>
             <div class="grid-productos">
                 ${ARTICULOS_JOURNAL.map((art) => `

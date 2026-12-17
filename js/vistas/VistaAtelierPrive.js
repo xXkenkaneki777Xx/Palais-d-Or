@@ -31,7 +31,7 @@ export class VistaAtelierPrive {
         contenedor.innerHTML = `
             <header class="cabecera-vista">
                 <h2>Atelier Privé — Configurador y Cotizaciones</h2>
-                <p>Diseña desde cero o parte de una prenda existente, revisa el desglose en MXN y guarda tu cotización.</p>
+                <p>Diseña desde cero o parte de una prenda existente</p>
             </header>
 
             <div class="cotizador-grid">
